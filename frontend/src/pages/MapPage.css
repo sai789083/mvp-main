@@ -1,0 +1,388 @@
+.map-page {
+  position: relative;
+  height: 100%;
+  min-height: calc(100vh - 52px);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-container {
+  flex: 1;
+  min-height: 400px;
+  width: 100%;
+  background: var(--surface2);
+}
+
+.map-float-card {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--surface3);
+  border-radius: 14px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.map-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.map-live-dot[data-connected="true"] {
+  background: var(--green);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+
+.map-you-at {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.map-you-at select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--surface3);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  min-width: 200px;
+  cursor: pointer;
+}
+
+.map-you-at select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+.map-at-stop-info {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* 3D-style animated bus marker */
+.animated-bus-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.bus-3d-wrap {
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.bus-3d-wrap:hover {
+  transform: scale(1.1);
+}
+
+.bus-3d-body {
+  transform: perspective(120px) rotateX(8deg) rotateY(-12deg);
+  background: var(--bus-color, var(--accent));
+  border-radius: 6px;
+  padding: 2px;
+  border: 2px solid #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.bus-3d-body svg {
+  display: block;
+}
+
+/* Legacy circle marker (kept for fallback) */
+.bus-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.bus-marker-inner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 1px #000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+/* Route lines (drawn under markers) */
+.map-route-line {
+  stroke: var(--accent);
+}
+
+.leaflet-interactive.map-route-line {
+  stroke-width: 5;
+}
+
+.stop-marker {
+  background: none !important;
+  border: none !important;
+}
+
+.stop-marker-inner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(109, 40, 217, 0.4);
+}
+
+.map-popup {
+  min-width: 180px;
+}
+
+.map-popup-seats {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 4px 0 8px;
+}
+
+.map-popup-btn {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.map-popup-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Bottom sheet: tap in / tap out – DARB style */
+.map-bottom-sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--surface);
+  border-top: 1px solid var(--surface3);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 20px 28px;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.map-sheet-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.map-sheet-close:hover {
+  background: var(--surface3);
+  color: var(--text);
+}
+
+.map-sheet-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.map-sheet-bus-id {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.map-sheet-route {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.map-sheet-stop {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.map-sheet-stop strong {
+  color: var(--text);
+}
+
+.map-sheet-seats {
+  margin-bottom: 8px;
+}
+
+.map-sheet-seats-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.map-sheet-seats-muted {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.map-sheet-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.map-sheet-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.map-sheet-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.map-sheet-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.map-sheet-btn-in {
+  background: var(--green);
+  color: #fff;
+}
+
+.map-sheet-btn-in:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.map-sheet-btn-out {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--surface3);
+}
+
+.map-sheet-btn-out:hover:not(:disabled) {
+  background: var(--surface3);
+}
+
+.map-sheet-feedback {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--green);
+}
+
+.map-sheet-feedback:empty {
+  display: none;
+}
+
+/* Live events ticker */
+.map-events-ticker {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 999;
+  max-height: 120px;
+  overflow: hidden;
+  pointer-events: none;
+  bottom: 12px;
+  transition: bottom 0.2s;
+}
+
+.map-page.has-sheet-open .map-events-ticker {
+  bottom: 58vh;
+}
+
+.map-events-ticker-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: ticker-fade 0.3s ease;
+}
+
+@keyframes ticker-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.map-event-pill {
+  background: var(--surface);
+  border: 1px solid var(--surface3);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.map-event-pill .bus-id {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.map-event-pill .event-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  animation: event-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes event-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Bottom sheet: live stop update highlight */
+.map-sheet-stop-update {
+  animation: stop-highlight 1.2s ease;
+}
+
+@keyframes stop-highlight {
+  0% { background: var(--accent-light); }
+  100% { background: transparent; }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "smart-bus-mvp",
+  "private": true,
+  "description": "Smart Real-Time Bus Seat Availability – MVP",
+  "scripts": {
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm run dev",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "start:prod": "cd frontend && npm run build && cd ../backend && npm install && npm start"
+  }
+}

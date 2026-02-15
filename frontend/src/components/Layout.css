@@ -1,0 +1,95 @@
+/* DARB-style header */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--surface3);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+
+.layout-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.layout-logo:hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.layout-logo-icon {
+  font-size: 1.6rem;
+}
+
+.layout-logo-text {
+  color: var(--accent);
+}
+
+.layout-logo-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-left: 4px;
+}
+
+.layout-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.layout-nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.layout-nav-link:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+  text-decoration: none;
+}
+
+.layout-nav-link.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.layout-nav-link.active:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  text-decoration: none;
+}
+
+.layout-main {
+  flex: 1;
+  padding: 24px 20px;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.layout-main-map {
+  padding: 0;
+  max-width: none;
+  min-height: 0;
+}

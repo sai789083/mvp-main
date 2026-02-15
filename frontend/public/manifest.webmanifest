@@ -1,0 +1,20 @@
+{
+  "name": "Smart Bus – Abu Dhabi",
+  "short_name": "Smart Bus",
+  "description": "Real-time bus seat availability and live tracking for Abu Dhabi",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f5f8",
+  "theme_color": "#6d28d9",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["travel", "navigation", "utilities"]
+}
